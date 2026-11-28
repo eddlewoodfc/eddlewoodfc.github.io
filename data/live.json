@@ -216,9 +216,7 @@
    "url": "https://www.wosfl.co.uk/match/44265943.html",
    "home_score": 2,
    "away_score": 1
-  }
- ],
- "fixtures": [
+  },
   {
    "date": "2026-11-28",
    "time": "14:00",
@@ -226,11 +224,13 @@
    "home": "Eddlewood",
    "away": "Campbeltown Pupils",
    "competition": "Fourth Division",
-   "venue": "New Douglas Park",
+   "venue": null,
    "url": "https://www.wosfl.co.uk/match/44265980.html",
-   "venue_address": "Cadzow Avenue, Hamilton, ML3 0FT",
-   "map": "https://www.google.com/maps/search/?api=1&query=Cadzow+Avenue%2C+Hamilton%2C+ML3+0FT"
-  },
+   "home_score": 4,
+   "away_score": 0
+  }
+ ],
+ "fixtures": [
   {
    "date": "2026-12-05",
    "time": "13:30",
@@ -442,97 +442,97 @@
    {
     "pos": 1,
     "team": "Eddlewood",
-    "p": 10,
-    "w": 7,
+    "p": 11,
+    "w": 8,
     "d": 0,
     "l": 3,
-    "f": 41,
+    "f": 45,
     "a": 13,
-    "gd": 28,
-    "pts": 21
+    "gd": 32,
+    "pts": 24
    },
    {
     "pos": 2,
-    "team": "Castlemilk",
-    "p": 9,
-    "w": 6,
+    "team": "Gartcosh United",
+    "p": 11,
+    "w": 7,
     "d": 2,
-    "l": 1,
-    "f": 33,
-    "a": 13,
-    "gd": 20,
-    "pts": 20
+    "l": 2,
+    "f": 35,
+    "a": 16,
+    "gd": 19,
+    "pts": 23
    },
    {
     "pos": 3,
-    "team": "Gartcosh United",
+    "team": "Castlemilk",
     "p": 10,
     "w": 6,
-    "d": 2,
-    "l": 2,
-    "f": 32,
-    "a": 16,
-    "gd": 16,
-    "pts": 20
+    "d": 3,
+    "l": 1,
+    "f": 35,
+    "a": 15,
+    "gd": 20,
+    "pts": 21
    },
    {
     "pos": 4,
-    "team": "Annbank United",
-    "p": 11,
-    "w": 5,
-    "d": 1,
-    "l": 5,
-    "f": 24,
-    "a": 22,
-    "gd": 2,
-    "pts": 16
+    "team": "St. Patrick's FP",
+    "p": 10,
+    "w": 6,
+    "d": 0,
+    "l": 4,
+    "f": 20,
+    "a": 19,
+    "gd": 1,
+    "pts": 18
    },
    {
     "pos": 5,
-    "team": "St. Patrick's FP",
-    "p": 9,
+    "team": "Annbank United",
+    "p": 12,
     "w": 5,
-    "d": 0,
-    "l": 4,
-    "f": 17,
-    "a": 19,
-    "gd": -2,
-    "pts": 15
+    "d": 2,
+    "l": 5,
+    "f": 26,
+    "a": 24,
+    "gd": 2,
+    "pts": 17
    },
    {
     "pos": 6,
     "team": "Wishaw",
-    "p": 9,
+    "p": 10,
     "w": 4,
     "d": 1,
-    "l": 4,
+    "l": 5,
     "f": 25,
-    "a": 24,
-    "gd": 1,
+    "a": 27,
+    "gd": -2,
     "pts": 13
    },
    {
     "pos": 7,
     "team": "Rossvale",
-    "p": 9,
+    "p": 10,
     "w": 2,
     "d": 0,
-    "l": 7,
+    "l": 8,
     "f": 11,
-    "a": 45,
-    "gd": -34,
+    "a": 48,
+    "gd": -37,
     "pts": 6
    },
    {
     "pos": 8,
     "team": "Campbeltown Pupils",
-    "p": 11,
+    "p": 12,
     "w": 1,
     "d": 0,
-    "l": 10,
+    "l": 11,
     "f": 12,
-    "a": 43,
-    "gd": -31,
+    "a": 47,
+    "gd": -35,
     "pts": 3
    }
   ],
@@ -553,7 +553,7 @@
   "name": "West of Scotland Football League",
   "url": "https://www.wosfl.co.uk/team/236635540/56981581.html"
  },
- "checked_at": "2026-11-27T07:37:58+00:00",
- "updated_at": "2026-11-21T16:34:49+00:00",
+ "checked_at": "2026-11-28T16:36:36+00:00",
+ "updated_at": "2026-11-28T16:36:36+00:00",
  "warnings": []
 }
