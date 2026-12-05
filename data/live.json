@@ -103,7 +103,7 @@
    "kickoff": "2026-09-12T14:00:00+01:00",
    "home": "Dalry Thistle",
    "away": "Eddlewood",
-   "competition": "Saltire Menswear West Of Scotland League Cup - Round 1",
+   "competition": "Saltire Men's Fashion West Of Scotland League Cup - Round 1",
    "venue": null,
    "url": "https://www.wosfl.co.uk/match/44274603.html",
    "home_score": 2,
@@ -139,7 +139,7 @@
    "kickoff": "2026-10-03T14:00:00+01:00",
    "home": "Lesmahagow Juniors",
    "away": "Eddlewood",
-   "competition": "Saltire Menswear West Of Scotland League Cup - Round 2",
+   "competition": "Saltire Men's Fashion West Of Scotland League Cup - Round 2",
    "venue": null,
    "url": "https://www.wosfl.co.uk/match/45117113.html",
    "home_score": 6,
@@ -553,7 +553,7 @@
   "name": "West of Scotland Football League",
   "url": "https://www.wosfl.co.uk/team/236635540/56981581.html"
  },
- "checked_at": "2026-12-05T18:37:40+00:00",
- "updated_at": "2026-12-05T18:37:40+00:00",
+ "checked_at": "2026-12-05T20:32:52+00:00",
+ "updated_at": "2026-12-05T20:32:52+00:00",
  "warnings": []
 }
