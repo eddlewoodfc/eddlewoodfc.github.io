@@ -228,9 +228,7 @@
    "url": "https://www.wosfl.co.uk/match/44265980.html",
    "home_score": 4,
    "away_score": 0
-  }
- ],
- "fixtures": [
+  },
   {
    "date": "2026-12-05",
    "time": "13:30",
@@ -238,11 +236,13 @@
    "home": "Eddlewood",
    "away": "Wishaw",
    "competition": "Fourth Division",
-   "venue": "Eddlewood Park",
+   "venue": null,
    "url": "https://www.wosfl.co.uk/match/44265941.html",
-   "venue_address": "Eddlewood Park, Queens Drive, Hamilton, ML3 7ST",
-   "map": "https://www.google.com/maps/search/?api=1&query=Eddlewood+Park%2C+Queens+Drive%2C+Hamilton%2C+ML3+7ST"
-  },
+   "home_score": 7,
+   "away_score": 1
+  }
+ ],
+ "fixtures": [
   {
    "date": "2026-12-19",
    "time": "13:30",
@@ -442,14 +442,14 @@
    {
     "pos": 1,
     "team": "Eddlewood",
-    "p": 11,
-    "w": 8,
+    "p": 12,
+    "w": 9,
     "d": 0,
     "l": 3,
-    "f": 45,
-    "a": 13,
-    "gd": 32,
-    "pts": 24
+    "f": 52,
+    "a": 14,
+    "gd": 38,
+    "pts": 27
    },
    {
     "pos": 2,
@@ -502,13 +502,13 @@
    {
     "pos": 6,
     "team": "Wishaw",
-    "p": 10,
+    "p": 11,
     "w": 4,
     "d": 1,
-    "l": 5,
-    "f": 25,
-    "a": 27,
-    "gd": -2,
+    "l": 6,
+    "f": 26,
+    "a": 34,
+    "gd": -8,
     "pts": 13
    },
    {
@@ -553,7 +553,7 @@
   "name": "West of Scotland Football League",
   "url": "https://www.wosfl.co.uk/team/236635540/56981581.html"
  },
- "checked_at": "2026-12-04T20:53:37+00:00",
- "updated_at": "2026-12-04T20:53:37+00:00",
+ "checked_at": "2026-12-05T18:37:40+00:00",
+ "updated_at": "2026-12-05T18:37:40+00:00",
  "warnings": []
 }
