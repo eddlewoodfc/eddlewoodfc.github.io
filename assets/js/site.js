@@ -53,6 +53,7 @@
   function upcomingOnly(list) { return list.filter(function (m) { var d = dateOf(m); return !d || d.getTime() + 2.5 * 3600e3 > NOW; }); }
   function byDate(a, b) { var x = dateOf(a), y = dateOf(b); return (x ? x.getTime() : 9e15) - (y ? y.getTime() : 9e15); }
   function stampText(prefix, iso) { if (!iso) return ""; var p = ukParts(new Date(iso)); return prefix + " · checked " + p.day + " " + MONTHS[p.mon] + " " + p.year + ", " + p.time + " (UK time)"; }
+  function ukWhen(iso) { var p = ukParts(new Date(iso)); return p.day + " " + MONTHS[p.mon] + " " + p.year + ", " + p.time + " (UK time)"; }
 
   // ---- shared fixture/result rows
   function fxRow(m, played, showTeam) {
@@ -192,8 +193,18 @@
     // team pages
     $$("[data-yt-table]").forEach(function (el) {
       var id = el.getAttribute("data-yt-table"), t = S[id] && S[id].table;
+      var card = el.parentNode;
+      var oldFoot = card && card.querySelector(".table-foot.yt");
+      if (oldFoot) oldFoot.parentNode.removeChild(oldFoot);
       if (!t || !t.rows || !t.rows.length) { el.innerHTML = '<div class="empty">League table not available right now.</div>'; return; }
       el.innerHTML = tableHTML(t.rows, {});
+      if (t.updated_at) {
+        var stale = teams.checked_at && (new Date(teams.checked_at) - new Date(t.updated_at)) > 36 * 3600 * 1000;
+        var note = '<div class="table-foot yt"><span>Table last updated ' + ukWhen(t.updated_at) + "</span>";
+        if (stale) note += '<span class="stale">CLYFA could not be refreshed on the last check, so this table may be out of date.</span>';
+        note += "</div>";
+        el.insertAdjacentHTML("afterend", note);
+      }
       $$('[data-yt-division="' + id + '"]').forEach(function (d) { d.textContent = t.division || "League table"; });
     });
     $$("[data-yt-fixtures]").forEach(function (el) {
@@ -208,7 +219,10 @@
       var d = S[el.getAttribute("data-yt-sources")];
       if (d && d.sources && d.sources.length) el.innerHTML = d.sources.map(function (x) { return '<li><a href="' + esc(x.url) + '" target="_blank" rel="noopener">' + esc(x.name) + "</a></li>"; }).join("");
     });
-    $$("[data-yt-updated]").forEach(function (el) { el.textContent = stampText("Youth: data from CLYFA and the Scottish Youth FA", teams.updated_at || teams.checked_at); });
+    $$("[data-yt-updated]").forEach(function (el) {
+      var iso = teams.checked_at || teams.updated_at;
+      el.textContent = iso ? "Youth: data from CLYFA and the Scottish Youth FA · last checked " + ukWhen(iso) : "";
+    });
 
     // home "across the club" strip (youth only)
     var all = collect(null, teams);

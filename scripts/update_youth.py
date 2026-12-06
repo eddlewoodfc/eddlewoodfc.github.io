@@ -7,6 +7,9 @@ renders from. Sources (all public, no login):
 
   * CLYFA 11-a-side league tables  - https://www.clyfa.teamexpert.co.uk  (from COMET)
     (CLYFA publishes tables only on this site, no fixture/result lists)
+    The host (20i) puts StackProtect in front of every page. A normal browser
+    request is tried once; if the check refuses this connection the last good
+    table is kept and the other CLYFA pages are not requested again that run.
   * SYFA Scottish Cup fixtures/results - https://scottishyouthfa.co.uk/competitions/
   * CLYFA small-sided fixtures     - https://clyfa.leaguerepublic.com
     (scores are not published for small-sided games, so fixtures only)
@@ -46,11 +49,32 @@ SS_SEASON = "463404811"  # "Season 2026" - re-discovered automatically if it cha
 
 warnings: list[str] = []
 log = ud.log
+# Set once StackProtect refuses this run, so the other tables are not requested again.
+_clyfa_block: str | None = None
 
 
 def warn(msg: str) -> None:
     warnings.append(msg)
     log("WARNING: " + msg)
+
+
+def fetch_clyfa(url: str) -> str:
+    """Fetch one CLYFA TeamExpert page. See the module note on StackProtect."""
+    global _clyfa_block
+    if _clyfa_block:
+        raise RuntimeError(_clyfa_block)
+    try:
+        # One browser load, on a real clock. Virtual-time and repeats do not
+        # get past this host, and hammering a refusal is not useful.
+        return ud.fetch(url, browser_attempts=1, virtual_time=False, nav_timeout=25)
+    except Exception as e:
+        if "StackProtect" in str(e):
+            _clyfa_block = (
+                "CLYFA's site refused the request (StackProtect security check). "
+                "The league-table address has not moved; this connection is being blocked"
+            )
+            raise RuntimeError(_clyfa_block) from e
+        raise
 
 
 def norm(s: str) -> str:
@@ -107,7 +131,7 @@ def clyfa_index() -> dict[str, str]:
     if _clyfa_names is None:
         _clyfa_names = {}
         try:
-            for a in ud.soup(ud.fetch(CLYFA_INDEX)).find_all("a", href=True):
+            for a in ud.soup(fetch_clyfa(CLYFA_INDEX)).find_all("a", href=True):
                 m = re.search(r"leaguetablefeed/(\d+)", a["href"])
                 if m and ud.clean(a.get_text()):
                     _clyfa_names.setdefault(m.group(1), ud.clean(a.get_text()))
@@ -130,13 +154,15 @@ def clyfa_table(side: dict, ids: dict) -> dict:
             continue
         tried.add(feed)
         url = f"{CLYFA}/leaguetablefeed/{feed}"
-        division, rows, season = parse_clyfa_table(ud.fetch(url))
+        division, rows, season = parse_clyfa_table(fetch_clyfa(url))
         if any(is_side(r["team"], side) for r in rows):
             if len(rows) < 3:
                 raise ValueError(f"table only has {len(rows)} rows")
             ids["clyfa_feed"] = feed
             name = clyfa_index().get(feed)
-            return {"division": f"CLYFA {name}" if name else (division or "CLYFA league"), "season": season, "rows": rows, "url": url,
+            return {"division": f"CLYFA {name}" if name else (division or "CLYFA league"), "season": season,
+                    "rows": rows, "url": url,
+                    "updated_at": dt.datetime.now(UK).replace(microsecond=0).isoformat(),
                     "source": "Central Lanarkshire Youth Football Association (CLYFA)"}
         if not discovered:
             discovered = True
@@ -285,9 +311,22 @@ def load(p: Path) -> dict:
         return {}
 
 
+def _table_body(table: dict | None) -> dict | None:
+    """Standings only. The per-table fetch time is not part of 'did the table change'."""
+    if not isinstance(table, dict):
+        return table
+    return {k: v for k, v in table.items() if k != "updated_at"}
+
+
 def digest(d: dict) -> str:
-    keep = {k: {kk: v.get(kk) for kk in ("table", "fixtures", "results")} for k, v in d.get("sides", {}).items()}
+    keep = {k: {"table": _table_body(v.get("table")), "fixtures": v.get("fixtures"), "results": v.get("results")}
+            for k, v in d.get("sides", {}).items()}
     return hashlib.sha256(json.dumps(keep, sort_keys=True).encode()).hexdigest()
+
+
+def table_failures(items: list[str]) -> tuple:
+    """Which sides failed to refresh a CLYFA table, ignoring the wording."""
+    return tuple(sorted(w.split(":", 1)[0] for w in items if "CLYFA table not updated" in w))
 
 
 def main() -> int:
@@ -350,7 +389,11 @@ def main() -> int:
 
     now = dt.datetime.now(UK).replace(microsecond=0).isoformat()
     data["checked_at"] = now
-    data["updated_at"] = now if digest(data) != digest(prev) else prev.get("updated_at", now)
+    # Publish a new updated_at when standings/fixtures change, or when a table
+    # goes from failing to updating (or the other way). A repeated refusal does
+    # not count: the last good table stays, with its own updated_at.
+    changed = digest(data) != digest(prev) or table_failures(warnings) != table_failures(prev.get("warnings") or [])
+    data["updated_at"] = now if changed else prev.get("updated_at", now)
     data["warnings"] = warnings
     OUT.parent.mkdir(parents=True, exist_ok=True)
     tmp = OUT.with_suffix(".tmp")
