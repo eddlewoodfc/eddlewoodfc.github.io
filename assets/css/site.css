@@ -146,6 +146,8 @@ table.lt{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
 .mini .lt td{padding:9px 6px;font-size:14px}
 .table-foot{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:12px;color:var(--mute);padding:12px 18px;border-top:1px solid var(--line)}
 .table-foot a{color:var(--mute)}
+.table-foot.yt{flex-direction:column;align-items:flex-start;gap:4px}
+.table-foot .stale{color:var(--red-d);font-weight:600}
 
 /* ---------- fixture lists ---------- */
 .tabs{display:flex;gap:6px;background:var(--grey);padding:5px;border-radius:999px;margin-bottom:20px;overflow-x:auto}

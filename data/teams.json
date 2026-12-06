@@ -103,7 +103,8 @@
      }
     ],
     "url": "https://www.clyfa.teamexpert.co.uk/leaguetablefeed/1189",
-    "source": "Central Lanarkshire Youth Football Association (CLYFA)"
+    "source": "Central Lanarkshire Youth Football Association (CLYFA)",
+    "updated_at": "2026-11-27T07:38:38+00:00"
    },
    "fixtures": [],
    "results": [
@@ -266,7 +267,8 @@
      }
     ],
     "url": "https://www.clyfa.teamexpert.co.uk/leaguetablefeed/1192",
-    "source": "Central Lanarkshire Youth Football Association (CLYFA)"
+    "source": "Central Lanarkshire Youth Football Association (CLYFA)",
+    "updated_at": "2026-11-27T07:38:38+00:00"
    },
    "fixtures": [],
    "results": [
@@ -396,7 +398,8 @@
      }
     ],
     "url": "https://www.clyfa.teamexpert.co.uk/leaguetablefeed/1194",
-    "source": "Central Lanarkshire Youth Football Association (CLYFA)"
+    "source": "Central Lanarkshire Youth Football Association (CLYFA)",
+    "updated_at": "2026-11-01T21:48:39+00:00"
    },
    "fixtures": [],
    "results": [
@@ -544,7 +547,8 @@
      }
     ],
     "url": "https://www.clyfa.teamexpert.co.uk/leaguetablefeed/1200",
-    "source": "Central Lanarkshire Youth Football Association (CLYFA)"
+    "source": "Central Lanarkshire Youth Football Association (CLYFA)",
+    "updated_at": "2026-11-27T07:38:38+00:00"
    },
    "fixtures": [],
    "results": [
@@ -707,7 +711,8 @@
      }
     ],
     "url": "https://www.clyfa.teamexpert.co.uk/leaguetablefeed/1201",
-    "source": "Central Lanarkshire Youth Football Association (CLYFA)"
+    "source": "Central Lanarkshire Youth Football Association (CLYFA)",
+    "updated_at": "2026-11-27T07:38:38+00:00"
    },
    "fixtures": [],
    "results": [
@@ -777,13 +782,13 @@
    "scores_published": false
   }
  },
- "checked_at": "2026-12-05T20:36:11+00:00",
+ "checked_at": "2026-12-06T11:02:45+00:00",
  "updated_at": "2026-11-29T01:32:20+00:00",
  "warnings": [
-  "2010: CLYFA table not updated, keeping last good copy: could not fetch https://www.clyfa.teamexpert.co.uk/leaguetablefeed/1189",
-  "2011: CLYFA table not updated, keeping last good copy: could not fetch https://www.clyfa.teamexpert.co.uk/leaguetablefeed/1192",
-  "2012: CLYFA table not updated, keeping last good copy: could not fetch https://www.clyfa.teamexpert.co.uk/leaguetablefeed/1194",
-  "2013: CLYFA table not updated, keeping last good copy: could not fetch https://www.clyfa.teamexpert.co.uk/leaguetablefeed/1200",
-  "2013-reds: CLYFA table not updated, keeping last good copy: could not fetch https://www.clyfa.teamexpert.co.uk/leaguetablefeed/1201"
+  "2010: CLYFA table not updated, keeping last good copy: CLYFA's site refused the request (StackProtect security check). The league-table address has not moved; this connection is being blocked",
+  "2011: CLYFA table not updated, keeping last good copy: CLYFA's site refused the request (StackProtect security check). The league-table address has not moved; this connection is being blocked",
+  "2012: CLYFA table not updated, keeping last good copy: CLYFA's site refused the request (StackProtect security check). The league-table address has not moved; this connection is being blocked",
+  "2013: CLYFA table not updated, keeping last good copy: CLYFA's site refused the request (StackProtect security check). The league-table address has not moved; this connection is being blocked",
+  "2013-reds: CLYFA table not updated, keeping last good copy: CLYFA's site refused the request (StackProtect security check). The league-table address has not moved; this connection is being blocked"
  ]
 }

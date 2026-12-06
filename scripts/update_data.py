@@ -71,6 +71,12 @@ def _is_challenge(html: str) -> bool:
             or "verify that you're not a robot" in html or len(html) < 5000)
 
 
+def _is_stackprotect(html: str) -> bool:
+    """20i StackProtect browser check (used by CLYFA's TeamExpert host)."""
+    low = html.lower()
+    return "stackprotect" in low or "<title>security verification</title>" in low
+
+
 def _chrome_bin() -> str | None:
     for name in (os.environ.get("CHROME_PATH"), "google-chrome", "google-chrome-stable",
                  "chromium", "chromium-browser"):
@@ -79,47 +85,97 @@ def _chrome_bin() -> str | None:
     return None
 
 
-def fetch(path: str) -> str:
+def fetch(path: str, browser_attempts: int = 3, virtual_time: bool = True, nav_timeout: int = 90) -> str:
+    """Fetch a page. WoSFL defaults: plain HTTP, then up to three headless Chrome
+    loads that fast-forward timers (that site's AWS WAF check). CLYFA passes
+    browser_attempts=1 and virtual_time=False so a refusal is one real-clock
+    browser load, not three fast-forwarded ones.
+    """
     url = path if path.startswith("http") else BASE + path
+    headers = {"User-Agent": UA, "Accept-Language": "en-GB"}
+    # A navigation-style Accept header is enough for some hosts to serve the
+    # page instead of a bare 403. It does not bypass a check that still refuses.
+    if "clyfa.teamexpert.co.uk" in url:
+        headers["Accept"] = "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8"
+        headers["Upgrade-Insecure-Requests"] = "1"
+    blocked_status = None
     # 1) plain HTTP
     try:
-        req = urllib.request.Request(url, headers={"User-Agent": UA, "Accept-Language": "en-GB"})
+        req = urllib.request.Request(url, headers=headers)
         with urllib.request.urlopen(req, timeout=30) as r:
             html = r.read().decode("utf-8", "replace")
-        if not _is_challenge(html):
+        if _is_stackprotect(html):
+            log(f"plain fetch got a StackProtect check for {url}")
+        elif not _is_challenge(html):
             return html
     except Exception as e:  # noqa: BLE001
         log(f"plain fetch failed for {url}: {e}")
-    # 2) headless Chrome (solves the WAF JavaScript check)
+        if getattr(e, "code", None) in (401, 403):
+            blocked_status = e.code
+    # 2) headless Chrome (solves the WAF JavaScript check when the host allows it)
     chrome = _chrome_bin()
     if not chrome:
+        if blocked_status:
+            raise RuntimeError(f"blocked by StackProtect (HTTP {blocked_status}) and no Chrome available")
         raise RuntimeError("blocked by WAF and no Chrome available")
-    for attempt in range(3):
+    for attempt in range(browser_attempts):
         profile = tempfile.mkdtemp(dir=_chrome_profile)
         out_path = os.path.join(profile, "dom.html")
+        args = [chrome, "--headless=new", "--no-sandbox", "--disable-gpu",
+                "--disable-dev-shm-usage", "--no-first-run", f"--user-agent={UA}"]
+        if virtual_time:
+            args.append("--virtual-time-budget=15000")
+        args += ["--dump-dom", url]
         try:
             with open(out_path, "w") as out:
                 proc = subprocess.Popen(
-                    [chrome, "--headless=new", "--no-sandbox", "--disable-gpu",
-                     "--disable-dev-shm-usage", "--no-first-run",
-                     f"--user-agent={UA}", "--virtual-time-budget=15000", "--dump-dom", url],
-                    stdout=out, stderr=subprocess.DEVNULL, stdin=subprocess.DEVNULL,
+                    args, stdout=out, stderr=subprocess.DEVNULL, stdin=subprocess.DEVNULL,
                     start_new_session=True)
                 try:
-                    proc.wait(timeout=90)
+                    # Chrome can write a finished page and then not exit, especially
+                    # with --virtual-time-budget. Poll the dump and stop once it is a
+                    # complete page that is not a bot check.
+                    deadline = time.time() + nav_timeout
+                    while True:
+                        remaining = deadline - time.time()
+                        if remaining <= 0:
+                            log(f"chrome fetch attempt {attempt + 1} timed out for {url}")
+                            break
+                        try:
+                            proc.wait(timeout=min(2, remaining))
+                            break
+                        except subprocess.TimeoutExpired:
+                            so_far = Path(out_path).read_text(errors="replace") if Path(out_path).exists() else ""
+                            low = so_far.lower()
+                            # The check has already refused this browser. Don't keep the page open.
+                            if ("verification could not be completed" in low
+                                    or "security check could not be started" in low):
+                                break
+                            if "</html>" in low and not _is_challenge(so_far) and not _is_stackprotect(so_far):
+                                break
                 finally:
                     try:
                         os.killpg(proc.pid, 9)
                     except Exception:  # noqa: BLE001
                         pass
-            html = Path(out_path).read_text(errors="replace")
+            # Chrome sometimes writes the page and then does not exit. Keep that
+            # copy instead of treating the timeout as an empty failure.
+            html = Path(out_path).read_text(errors="replace") if Path(out_path).exists() else ""
+            if html and _is_stackprotect(html):
+                raise RuntimeError("blocked by StackProtect (the host's browser check did not accept this request)")
             if html and not _is_challenge(html):
                 return html
+        except RuntimeError:
+            raise
         except Exception as e:  # noqa: BLE001
             log(f"chrome fetch attempt {attempt + 1} failed for {url}: {e}")
         finally:
             shutil.rmtree(profile, ignore_errors=True)
-        time.sleep(5 * (attempt + 1))
+        if attempt + 1 < browser_attempts:
+            time.sleep(5 * (attempt + 1))
+    if blocked_status:
+        raise RuntimeError(
+            f"blocked by StackProtect (HTTP {blocked_status}; the browser check did not return the page)")
     raise RuntimeError(f"could not fetch {url}")
 
 
