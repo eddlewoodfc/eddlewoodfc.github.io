@@ -454,38 +454,38 @@
    {
     "pos": 2,
     "team": "Gartcosh United",
-    "p": 11,
-    "w": 7,
+    "p": 12,
+    "w": 8,
     "d": 2,
     "l": 2,
-    "f": 35,
+    "f": 39,
     "a": 16,
-    "gd": 19,
-    "pts": 23
+    "gd": 23,
+    "pts": 26
    },
    {
     "pos": 3,
     "team": "Castlemilk",
-    "p": 10,
+    "p": 11,
     "w": 6,
-    "d": 3,
+    "d": 4,
     "l": 1,
-    "f": 35,
-    "a": 15,
+    "f": 36,
+    "a": 16,
     "gd": 20,
-    "pts": 21
+    "pts": 22
    },
    {
     "pos": 4,
     "team": "St. Patrick's FP",
-    "p": 10,
+    "p": 11,
     "w": 6,
-    "d": 0,
+    "d": 1,
     "l": 4,
-    "f": 20,
-    "a": 19,
+    "f": 21,
+    "a": 20,
     "gd": 1,
-    "pts": 18
+    "pts": 19
    },
    {
     "pos": 5,
@@ -502,41 +502,41 @@
    {
     "pos": 6,
     "team": "Wishaw",
-    "p": 11,
-    "w": 4,
+    "p": 12,
+    "w": 5,
     "d": 1,
     "l": 6,
-    "f": 26,
+    "f": 32,
     "a": 34,
-    "gd": -8,
-    "pts": 13
+    "gd": -2,
+    "pts": 16
    },
    {
     "pos": 7,
     "team": "Rossvale",
-    "p": 10,
+    "p": 11,
     "w": 2,
     "d": 0,
-    "l": 8,
+    "l": 9,
     "f": 11,
-    "a": 48,
-    "gd": -37,
+    "a": 54,
+    "gd": -43,
     "pts": 6
    },
    {
     "pos": 8,
     "team": "Campbeltown Pupils",
-    "p": 12,
+    "p": 13,
     "w": 1,
     "d": 0,
-    "l": 11,
+    "l": 12,
     "f": 12,
-    "a": 47,
-    "gd": -35,
+    "a": 51,
+    "gd": -39,
     "pts": 3
    }
   ],
-  "url": "https://www.wosfl.co.uk/standingsForDate/262552944/1/-1/-1.html"
+  "url": "https://www.wosfl.co.uk/fg/1_262552944.html"
  },
  "venues": {
   "Eddlewood Park": "Eddlewood Park, Queens Drive, Hamilton, ML3 7ST",
@@ -554,7 +554,7 @@
   "name": "West of Scotland Football League",
   "url": "https://www.wosfl.co.uk/team/236635540/56981581.html"
  },
- "checked_at": "2026-12-05T20:32:52+00:00",
- "updated_at": "2026-12-05T20:32:52+00:00",
+ "checked_at": "2026-12-12T22:12:56+00:00",
+ "updated_at": "2026-12-12T22:12:56+00:00",
  "warnings": []
 }

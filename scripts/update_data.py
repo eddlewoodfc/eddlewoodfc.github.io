@@ -7,15 +7,17 @@ Football League website (www.wosfl.co.uk, run on LeagueRepublic) and writes
 data/live.json, which the website renders from.
 
 Designed to run unattended (e.g. GitHub Actions cron):
-  * every section (results / fixtures / table) is validated separately;
-    if a fetch or parse fails, the last good copy of that section is kept;
-  * the file is written atomically, and never replaced with something worse;
-  * the script always exits 0 so a temporary outage never breaks the site.
-    Problems are recorded in live.json -> "warnings" and printed to the log.
+  * results and fixtures are validated separately; if one of those fetches
+    fails, the last good copy of that section is kept and a warning is logged;
+  * the league table is required. If it cannot be fetched, or it comes back
+    empty, the script leaves data/live.json untouched and exits non-zero;
+  * the file is written atomically, and never replaced with something worse.
 
-The WoSFL site sits behind an AWS WAF JavaScript check. Plain HTTP is tried
-first; if the challenge page comes back, headless Chrome is used instead
-(Chrome is preinstalled on GitHub's ubuntu runners).
+The division page (/fg/1_<id>.html) is fetched first: it is the live table
+and answers a normal browser request. standingsForDate is only a fallback,
+because that URL often returns an AWS WAF challenge. Plain HTTP is retried
+with a browser User-Agent; if the challenge page comes back, headless Chrome
+is used (Chrome is preinstalled on GitHub's ubuntu runners).
 
 Season roll-over is automatic: the season ID and Eddlewood's team ID are
 re-discovered from the WoSFL home page, and the division is found by looking
@@ -33,6 +35,7 @@ import subprocess
 import sys
 import tempfile
 import time
+import urllib.error
 import urllib.request
 from pathlib import Path
 from urllib.parse import quote_plus
@@ -46,8 +49,8 @@ HOME_VENUE = "Eddlewood Park"
 UK = ZoneInfo("Europe/London")
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "data" / "live.json"
-UA = ("Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 "
-      "(KHTML, like Gecko) Chrome/130.0 Safari/537.36")
+UA = ("Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
+      "(KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36")
 
 # Known IDs for 2026-27 (used first; re-discovered automatically if they stop working)
 DEFAULTS = {"season_id": "236635540", "team_id": "56981581", "division_id": "262552944"}
@@ -79,17 +82,36 @@ def _chrome_bin() -> str | None:
     return None
 
 
+def _browser_headers() -> dict[str, str]:
+    return {
+        "User-Agent": UA,
+        "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
+        "Accept-Language": "en-GB,en;q=0.9",
+        "Cache-Control": "no-cache",
+        "Upgrade-Insecure-Requests": "1",
+    }
+
+
 def fetch(path: str) -> str:
     url = path if path.startswith("http") else BASE + path
-    # 1) plain HTTP
-    try:
-        req = urllib.request.Request(url, headers={"User-Agent": UA, "Accept-Language": "en-GB"})
-        with urllib.request.urlopen(req, timeout=30) as r:
-            html = r.read().decode("utf-8", "replace")
-        if not _is_challenge(html):
-            return html
-    except Exception as e:  # noqa: BLE001
-        log(f"plain fetch failed for {url}: {e}")
+    # 1) plain HTTP, retried. A WAF challenge will not clear by repeating the
+    # same request, so that falls through to Chrome immediately.
+    for attempt in range(3):
+        try:
+            req = urllib.request.Request(url, headers=_browser_headers())
+            with urllib.request.urlopen(req, timeout=30) as r:
+                html = r.read().decode("utf-8", "replace")
+            if not _is_challenge(html):
+                return html
+            log(f"plain fetch blocked by WAF for {url}")
+            break
+        except urllib.error.HTTPError as e:
+            log(f"plain fetch HTTP {e.code} for {url} (attempt {attempt + 1})")
+            if e.code not in (403, 429, 500, 502, 503, 504):
+                break
+        except Exception as e:  # noqa: BLE001
+            log(f"plain fetch failed for {url}: {e} (attempt {attempt + 1})")
+        time.sleep(2 * (attempt + 1))
     # 2) headless Chrome (solves the WAF JavaScript check)
     chrome = _chrome_bin()
     if not chrome:
@@ -253,24 +275,67 @@ def division_options(html: str) -> dict[str, str]:
     return opts
 
 
+def _division_label(html: str, div: str) -> str:
+    opts = division_options(html)
+    named = opts.get(div)
+    if named and re.search(r"Division", named):
+        return named
+    for tag in soup(html).find_all(["h1", "h2"]):
+        t = clean(tag.get_text())
+        if re.fullmatch(r"(Premier|First|Second|Third|Fourth|Fifth) Division", t):
+            return t
+    return named or "League"
+
+
+def _page_division_ids(html: str) -> dict[str, str]:
+    """Division ids linked from a standings or division page (promotion / new season)."""
+    found = division_options(html)
+    for a in soup(html).find_all("a", href=True):
+        href = a["href"]
+        m = re.search(r"/fg/1_(\d+)\.html", href) or re.search(r"/standingsForDate/(\d+)/", href)
+        if m:
+            found.setdefault(m.group(1), clean(a.get_text()))
+    return {k: v for k, v in found.items() if str(k).isdigit()}
+
+
 def fetch_table(ids: dict) -> dict:
-    tried = set()
-    order = [ids.get("division_id")]
-    html = None
+    """Live table from the division page, which is not behind the WAF.
+
+    standingsForDate is the fallback. Its "current" view is what the old
+    script saved, and some clients only receive the AWS WAF challenge for it.
+    """
+    tried: set[str] = set()
+    order = [str(ids.get("division_id") or DEFAULTS["division_id"])]
     while order:
         div = order.pop(0)
         if not div or div in tried:
             continue
         tried.add(div)
-        html = fetch(f"/standingsForDate/{div}/1/-1/-1.html")
-        rows = parse_table(html) or []
-        opts = division_options(html)
-        if any(r["team"] == TEAM_NAME for r in rows):
+        # /fg is the public division page (fixtures, results and the live table).
+        pages = [f"/fg/1_{div}.html", f"/standingsForDate/{div}/1/-1/-1.html"]
+        harvested: dict[str, str] = {}
+        found: tuple[str, str, list[dict]] | None = None
+        for path in pages:
+            try:
+                html = fetch(path)
+            except Exception as e:  # noqa: BLE001
+                log(f"table page failed {path}: {e}")
+                continue
+            harvested.update(_page_division_ids(html))
+            rows = parse_table(html) or []
+            if rows and any(r["team"] == TEAM_NAME for r in rows):
+                found = (path, html, rows)
+                break
+            if rows and found is None:
+                found = (path, html, rows)
+            elif not rows:
+                log(f"no table rows on {path}")
+        if found and any(r["team"] == TEAM_NAME for r in found[2]):
+            path, html, rows = found
             ids["division_id"] = div
-            return {"division": opts.get(div, "League"), "rows": rows,
-                    "url": f"{BASE}/standingsForDate/{div}/1/-1/-1.html"}
-        # not here: queue every division listed on the page (handles new season / promotion)
-        order += [d for d in opts if d not in tried]
+            return {"division": _division_label(html, div), "rows": rows, "url": BASE + path}
+        # not here: queue every division linked from the page (new season / promotion)
+        order += [d for d in harvested if d not in tried]
         time.sleep(2)
     raise ValueError("Eddlewood not found in any division table")
 
@@ -364,14 +429,21 @@ def main() -> int:
         warn(f"fixtures not updated, keeping last good copy: {e}")
     time.sleep(2)
 
-    # League table
+    # League table. A miss here is a failed run: do not rewrite live.json
+    # with the previous table and report success.
     try:
         tbl = fetch_table(ids)
+        if not tbl.get("rows"):
+            raise ValueError("table is empty")
         if len(tbl["rows"]) < 4:
             raise ValueError(f"table only has {len(tbl['rows'])} rows")
+        if not any(r["team"] == TEAM_NAME for r in tbl["rows"]):
+            raise ValueError("Eddlewood missing from table")
         data["table"] = tbl
     except Exception as e:  # noqa: BLE001
-        warn(f"table not updated, keeping last good copy: {e}")
+        warn(f"table not updated: {e}")
+        log("FAIL: league table fetch failed or the table is empty; data/live.json left unchanged")
+        return 1
 
     # Venue addresses for upcoming away grounds (cached; one lookup per new venue)
     venues = dict(prev.get("venues", {}))
@@ -392,9 +464,9 @@ def main() -> int:
 
     apply_venue_overrides(data)
 
-    if not any(k in data for k in ("results", "fixtures", "table")):
-        warn("no data at all yet - nothing written")
-        return 0
+    if not data.get("table", {}).get("rows"):
+        warn("no table to write")
+        return 1
 
     now = dt.datetime.now(UK).replace(microsecond=0).isoformat()
     data["ids"] = ids
@@ -409,17 +481,22 @@ def main() -> int:
     tmp = OUT.with_suffix(".tmp")
     tmp.write_text(json.dumps(data, indent=1, ensure_ascii=False))
     os.replace(tmp, OUT)
+    us = next((r for r in data["table"]["rows"] if r.get("team") == TEAM_NAME), None)
+    summary = ""
+    if us:
+        summary = (f" {TEAM_NAME} P{us['p']} W{us['w']} D{us['d']} L{us['l']} "
+                   f"F{us['f']} A{us['a']} GD{us['gd']} Pts{us['pts']}")
     log(f"wrote {OUT.relative_to(ROOT)}: {len(data.get('results', []))} results, "
-        f"{len(data.get('fixtures', []))} fixtures, table rows {len(data.get('table', {}).get('rows', []))}, "
-        f"{len(warnings)} warning(s)")
+        f"{len(data.get('fixtures', []))} fixtures, table rows {len(data['table']['rows'])}, "
+        f"{len(warnings)} warning(s).{summary}")
     return 0
 
 
 if __name__ == "__main__":
     try:
         sys.exit(main())
-    except Exception as e:  # noqa: BLE001  - never fail the scheduled job
+    except Exception as e:  # noqa: BLE001
         log(f"unexpected error, existing data left untouched: {e}")
-        sys.exit(0)
+        sys.exit(1)
     finally:
         shutil.rmtree(_chrome_profile, ignore_errors=True)
