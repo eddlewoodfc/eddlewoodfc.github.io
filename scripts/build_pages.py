@@ -407,7 +407,7 @@ home = f"""
   <div class="news-empty"><div><h3>News from the club</h3><p>Match reports, signings and club announcements will appear here. Until then, follow the club for the latest.</p></div>
   <div class="soc-row">{social_links("soc")}</div></div>
  </div>
- <p style="margin-top:14px"><a class="more-link" href="shop.html">Club merchandise coming soon</a></p>
+ <p style="margin-top:14px"><a class="more-link" href="shop.html">Club shop: pin badges and bobble hats</a></p>
 </div></section>
 
 <section class="bg-grey"><div class="wrap">
@@ -524,12 +524,23 @@ squad = f"""
 
 # ----------------------------------------------------------------- SHOP
 shop = f"""
-<section class="page-hero" style="padding:0"><div class="wrap"><div class="eyebrow" style="color:#ff98a6">Official club shop</div><h1>Club Shop – coming soon</h1><p>The official Eddlewood FC online club shop is coming soon, with replica kit and club merchandise for adults and kids.</p></div></section>
+<section class="page-hero" style="padding:0"><div class="wrap"><div class="eyebrow" style="color:#ff98a6">Official club shop</div><h1>Club Shop</h1><p>Eddlewood FC pin badges are in stock and our new bobble hats are open for pre-order. Replica kit and more club merchandise are coming soon.</p></div></section>
 <section><div class="wrap">
  <div class="sec-head"><div><div class="eyebrow">On sale</div><h2>Available now</h2></div></div>
+ <article class="shop-card shop-available shop-hat">
+  <div class="shop-photo"><img src="assets/img/shop/bobble-hat-photo.webp" alt="Eddlewood FC red and white striped bobble hat with the club crest embroidered on the cuff" width="800" height="1000"><span class="shop-ribbon">Pre-order</span></div>
+  <div class="shop-body"><h3>Eddlewood FC Bobble Hat</h3><p class="shop-price">£15</p>
+   <p class="shop-preorder"><b>Pre-order</b> – dispatched or ready for collection when stock arrives (expected 19–26 December 2026)</p>
+   <p>Red and white striped knitted bobble hat with a large pompom and the club crest embroidered on the turn-up cuff.</p>
+   <p class="shop-sizes">One size</p>
+   <p><a class="btn btn-red" href="https://eddlewood-football-association.sumupstore.com/product/eddlewood-fc-bobble-hat" target="_blank" rel="noopener">Pre-order the hat</a></p>
+   <p class="shop-fine">Choose post or free collection at checkout. Postage is £4.00. Hats will not reach you by post before Christmas.</p></div>
+ </article>
  <article class="shop-card shop-available">
   <a class="shop-photo shop-photo-wide" href="assets/img/shop/pin-badges-poster.webp" target="_blank" rel="noopener" data-poster aria-label="Open the pin badges poster"><img src="assets/img/shop/pin-badge.webp" alt="Eddlewood FC pin badge" width="983" height="414"><span class="shop-stock">In stock</span></a>
-  <div class="shop-body"><h3>Eddlewood FC pin badge</h3><p class="shop-price">£5</p><p>Available to buy at the pavilion on matchdays (card or cash).</p><p><a class="more-link" href="mailto:{EMAIL}?subject=Pin%20badges">Ask about pin badges</a></p></div>
+  <div class="shop-body"><h3>Eddlewood FC pin badge</h3><p class="shop-price">£5</p><p>In stock now. Buy online for post or free collection, or at the pavilion on matchdays (card or cash).</p>
+   <p><a class="btn btn-red" href="https://eddlewood-football-association.sumupstore.com/product/pin-badge" target="_blank" rel="noopener">Buy a pin badge</a></p>
+   <p class="shop-fine">Postage is £1.00 for pin badges on their own. Free collection from the pavilion.</p></div>
  </article>
  <dialog class="shop-lightbox" id="pin-poster"><button type="button" data-close>Close</button><img src="assets/img/shop/pin-badges-poster.webp" alt="Eddlewood FC pin badges for sale"></dialog>
  <script>
@@ -543,12 +554,23 @@ shop = f"""
   }})();
  </script>
 </div></section>
+<section class="bg-grey"><div class="wrap">
+ <div class="sec-head"><div><div class="eyebrow">Getting your order</div><h2>Delivery and collection</h2></div></div>
+ <div class="shop-delivery">
+  <article class="shop-card shop-del"><h3>By post (UK)</h3>
+   <ul class="shop-del-prices"><li><span>Pin badges only</span><b>£1.00</b></li><li><span>Any order with a hat</span><b>£4.00</b></li></ul>
+   <p>Sent by Royal Mail. Pin badges are posted from stock. Hats are posted once the new stock has arrived, expected 19–26 December 2026, so they will not arrive before Christmas.</p></article>
+  <article class="shop-card shop-del"><h3>Free collection</h3>
+   <ul class="shop-del-prices"><li><span>Collect from the pavilion</span><b>Free</b></li></ul>
+   <p>Free collection from the pavilion at Eddlewood Park, Queens Drive, Hamilton ML3 7ST. Please give an email address or phone number at checkout. We will contact you by email or phone when your order is ready. Pre-ordered hats are ready once the stock has arrived.</p></article>
+ </div>
+ <p class="shop-note">Questions about an order? Email <a href="mailto:{EMAIL}?subject=Club%20shop%20order">{EMAIL}</a>. Payments are taken securely through SumUp.</p>
+</div></section>
 <section><div class="wrap">
  <div class="sec-head"><div><div class="eyebrow">Merchandise</div><h2>Coming soon</h2></div></div>
  <div class="shop-grid">
   <article class="shop-card"><div class="shop-photo shop-photo-white"><img src="assets/img/shop/home-top.jpg?v=2" alt="Eddlewood FC 2026/27 Joma home top" width="800" height="1000"><span class="shop-ribbon">Coming soon</span></div><h3>Home shirt (Joma)</h3><p class="shop-sizes">Adults and kids sizes</p></article>
   <article class="shop-card"><div class="shop-photo shop-photo-white"><img src="assets/img/shop/away-top.jpg?v=2" alt="Eddlewood FC 2026/27 Joma away top" width="800" height="1000"><span class="shop-ribbon">Coming soon</span></div><h3>Away shirt (Joma)</h3><p class="shop-sizes">Adults and kids sizes</p></article>
-  <article class="shop-card"><div class="shop-photo"><img src="assets/img/shop/bobble-hat.webp" alt="Bobble hat" width="770" height="860"><span class="shop-ribbon">Coming soon</span></div><h3>Bobble hat</h3></article>
   <article class="shop-card"><div class="shop-photo"><img src="assets/img/shop/stadium-scarf.webp" alt="Stadium scarf" width="770" height="900"><span class="shop-ribbon">Coming soon</span></div><h3>Stadium scarf</h3></article>
   <article class="shop-card"><div class="shop-photo"><img src="assets/img/shop/beanie.webp" alt="Beanie" width="800" height="869"><span class="shop-ribbon">Coming soon</span></div><h3>Beanie</h3></article>
   <article class="shop-card"><div class="shop-photo"><img src="assets/img/shop/mug.webp" alt="Mug" width="800" height="800"><span class="shop-ribbon">Coming soon</span></div><h3>Mug</h3></article>
@@ -888,7 +910,7 @@ pages = [
  ("sponsors.html", "Sponsors", sponsors, "The sponsors who support Eddlewood FC and its teams.", None),
  ("visit.html", "Matchday", visit, "Visiting Eddlewood Park: address, directions and admission prices.", None),
  ("contact.html", "Contact", contact, "Contact Eddlewood FC.", None),
- ("shop.html", "Club Shop", shop, "The official Eddlewood FC online club shop is coming soon, with replica kit and club merchandise for adults and kids.", None),
+ ("shop.html", "Club Shop", shop, "The Eddlewood FC club shop: pin badges in stock and bobble hats to pre-order, with post or free collection. Replica kit and more merchandise coming soon.", None),
  ("teams.html", "Teams", teams_index, "Eddlewood FC teams: first team, youth teams and girls.", None),
  ("first-team.html", "First Team", first_team, "Eddlewood FC first team: West of Scotland Football League Fourth Division.", None),
 ] + [(team_page(t), t["title"], youth_page(t), f"Eddlewood FC {t['title']}: fixtures, results and how to join.", None) for t in TEAMS if t["group"] != "senior"]
