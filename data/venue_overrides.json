@@ -1,0 +1,13 @@
+{
+ "_comment": "Manual venue changes that the automatic WoSFL update must keep. Each entry matches a first-team match by its WoSFL match url, or by date plus opponent. venue_address is optional; if omitted, a Google Maps search for map_query (or the venue name) is used. Remove an entry once it is no longer needed.",
+ "overrides": [
+  {
+   "date": "2026-12-19",
+   "opponent": "St. Patrick's FP",
+   "url": "https://www.wosfl.co.uk/match/44265957.html",
+   "venue": "K-Park",
+   "venue_address": "K-Park Training Academy, Calderglen Country Park, East Kilbride, G75 0QZ",
+   "note": "Home game played at K-Park (booked by the club)."
+  }
+ ]
+}

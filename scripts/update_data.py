@@ -288,6 +288,44 @@ def venue_address(match_url: str) -> str | None:
     return None
 
 
+# --------------------------------------------------------------------------- venue overrides
+OVERRIDES = ROOT / "data" / "venue_overrides.json"
+
+
+def _norm(x: str | None) -> str:
+    return re.sub(r"[^a-z0-9]", "", (x or "").lower())
+
+
+def apply_venue_overrides(data: dict) -> None:
+    """Apply manual venue changes from data/venue_overrides.json (e.g. a home game
+    played at another ground), so the automatic refresh never reverts them."""
+    try:
+        overrides = json.loads(OVERRIDES.read_text()).get("overrides", [])
+    except FileNotFoundError:
+        return
+    except Exception as e:  # noqa: BLE001
+        warn(f"venue overrides not applied: {e}")
+        return
+    for o in overrides:
+        venue = o.get("venue")
+        if not venue:
+            continue
+        addr = o.get("venue_address")
+        query = addr or o.get("map_query") or venue
+        for section in ("fixtures", "results"):
+            for m in data.get(section, []) or []:
+                by_url = bool(o.get("url")) and m.get("url") == o["url"]
+                opp = m.get("away") if _norm(m.get("home")) == _norm(TEAM_NAME) else m.get("home")
+                by_date = (bool(o.get("date")) and m.get("date") == o["date"]
+                           and bool(o.get("opponent")) and _norm(opp) == _norm(o["opponent"]))
+                if by_url or by_date:
+                    m["venue"] = venue
+                    m["venue_address"] = addr
+                    m["map"] = "https://www.google.com/maps/search/?api=1&query=" + quote_plus(query)
+        if addr:
+            data.setdefault("venues", {})[venue] = addr
+
+
 # --------------------------------------------------------------------------- main
 def load_prev() -> dict:
     try:
@@ -351,6 +389,8 @@ def main() -> int:
         if v:
             f["venue_address"] = venues.get(v)
             f["map"] = "https://www.google.com/maps/search/?api=1&query=" + quote_plus(venues.get(v) or f"{v}, {f['home']} FC")
+
+    apply_venue_overrides(data)
 
     if not any(k in data for k in ("results", "fixtures", "table")):
         warn("no data at all yet - nothing written")

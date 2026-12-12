@@ -250,10 +250,10 @@
    "home": "Eddlewood",
    "away": "St. Patrick's FP",
    "competition": "Fourth Division",
-   "venue": "Eddlewood Park",
+   "venue": "K-Park",
    "url": "https://www.wosfl.co.uk/match/44265957.html",
-   "venue_address": "Eddlewood Park, Queens Drive, Hamilton, ML3 7ST",
-   "map": "https://www.google.com/maps/search/?api=1&query=Eddlewood+Park%2C+Queens+Drive%2C+Hamilton%2C+ML3+7ST"
+   "venue_address": "K-Park Training Academy, Calderglen Country Park, East Kilbride, G75 0QZ",
+   "map": "https://www.google.com/maps/search/?api=1&query=K-Park+Training+Academy%2C+Calderglen+Country+Park%2C+East+Kilbride%2C+G75+0QZ"
   },
   {
    "date": "2027-01-09",
@@ -541,7 +541,8 @@
  "venues": {
   "Eddlewood Park": "Eddlewood Park, Queens Drive, Hamilton, ML3 7ST",
   "Huntershill": "35 Auchinairn Rd, Bishopbriggs, G64 1RU",
-  "New Douglas Park": "Cadzow Avenue, Hamilton, ML3 0FT"
+  "New Douglas Park": "Cadzow Avenue, Hamilton, ML3 0FT",
+  "K-Park": "K-Park Training Academy, Calderglen Country Park, East Kilbride, G75 0QZ"
  },
  "ids": {
   "season_id": "236635540",
