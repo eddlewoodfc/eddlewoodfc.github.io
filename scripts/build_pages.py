@@ -534,13 +534,13 @@ shop = f"""
    <p>Red and white striped knitted bobble hat with a large pompom and the club crest embroidered on the turn-up cuff.</p>
    <p class="shop-sizes">One size</p>
    <p><a class="btn btn-red" href="https://eddlewood-football-association.sumupstore.com/product/eddlewood-fc-bobble-hat" target="_blank" rel="noopener">Pre-order the hat</a></p>
-   <p class="shop-fine">Choose post or free collection at checkout. Postage is £4.00. Hats will not reach you by post before Christmas.</p></div>
+   <p class="shop-fine">Choose post or free collection at checkout. Postage is £4.00 (UK only). Hats will not reach you by post before Christmas.</p></div>
  </article>
  <article class="shop-card shop-available">
   <a class="shop-photo shop-photo-wide" href="assets/img/shop/pin-badges-poster.webp" target="_blank" rel="noopener" data-poster aria-label="Open the pin badges poster"><img src="assets/img/shop/pin-badge.webp" alt="Eddlewood FC pin badge" width="983" height="414"><span class="shop-stock">In stock</span></a>
   <div class="shop-body"><h3>Eddlewood FC pin badge</h3><p class="shop-price">£5</p><p>In stock now. Buy online for post or free collection, or at the pavilion on matchdays (card or cash).</p>
    <p><a class="btn btn-red" href="https://eddlewood-football-association.sumupstore.com/product/pin-badge" target="_blank" rel="noopener">Buy a pin badge</a></p>
-   <p class="shop-fine">Postage is £1.00 for pin badges on their own. Free collection from the pavilion.</p></div>
+   <p class="shop-fine">Postage is £1.00 (UK only) for pin badges on their own, delivered within 7–14 days. Free collection from the pavilion.</p></div>
  </article>
  <dialog class="shop-lightbox" id="pin-poster"><button type="button" data-close>Close</button><img src="assets/img/shop/pin-badges-poster.webp" alt="Eddlewood FC pin badges for sale"></dialog>
  <script>
@@ -559,7 +559,7 @@ shop = f"""
  <div class="shop-delivery">
   <article class="shop-card shop-del"><h3>By post (UK)</h3>
    <ul class="shop-del-prices"><li><span>Pin badges only</span><b>£1.00</b></li><li><span>Any order with a hat</span><b>£4.00</b></li></ul>
-   <p>Sent by Royal Mail. Pin badges are posted from stock. Hats are posted once the new stock has arrived, expected 19–26 December 2026, so they will not arrive before Christmas.</p></article>
+   <p>UK delivery only. Sent by Royal Mail, with delivery within 7–14 days. Pin badges are posted from stock. Hats are posted once the new stock has arrived, expected 19–26 December 2026, so they will not arrive before Christmas.</p></article>
   <article class="shop-card shop-del"><h3>Free collection</h3>
    <ul class="shop-del-prices"><li><span>Collect from the pavilion</span><b>Free</b></li></ul>
    <p>Free collection from the pavilion at Eddlewood Park, Queens Drive, Hamilton ML3 7ST. Please give an email address or phone number at checkout. We will contact you by email or phone when your order is ready. Pre-ordered hats are ready once the stock has arrived.</p></article>
