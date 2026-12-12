@@ -2,9 +2,24 @@ name: Update fixtures, results & tables (all teams)
 
 on:
   schedule:
-    # GitHub cron runs in UTC. Saturdays every 30 minutes from 12:00 to 23:30 UTC
-    # (covers 3pm / 2pm / 1:30pm kick-offs in both GMT and BST).
-    - cron: "*/30 12-23 * * 6"
+    # GitHub cron is UTC. Under load it delays a run and then drops any schedule
+    # that is still waiting, so "every 30 minutes" often fires once and the rest
+    # of Saturday never starts. These are separate Saturday crons, off the top
+    # of the hour, covering 18:30–21:00 UK time in both seasons:
+    #   winter GMT (UTC+0): 18:30–21:00 is 18:30–21:00 UTC
+    #   summer BST (UTC+1): 18:30–21:00 is 17:30–20:00 UTC
+    - cron: "23 17 * * 6"   # 17:23 UTC = 17:23 GMT / 18:23 BST
+    - cron: "53 17 * * 6"   # 17:53 UTC = 17:53 GMT / 18:53 BST
+    - cron: "23 18 * * 6"   # 18:23 UTC = 18:23 GMT / 19:23 BST
+    - cron: "53 18 * * 6"   # 18:53 UTC = 18:53 GMT / 19:53 BST
+    - cron: "23 19 * * 6"   # 19:23 UTC = 19:23 GMT / 20:23 BST
+    - cron: "53 19 * * 6"   # 19:53 UTC = 19:53 GMT / 20:53 BST
+    - cron: "23 20 * * 6"   # 20:23 UTC = 20:23 GMT / 21:23 BST
+    - cron: "53 20 * * 6"   # 20:53 UTC = 20:53 GMT / 21:53 BST
+    - cron: "23 21 * * 6"   # 21:23 UTC = 21:23 GMT / 22:23 BST
+    # After the usual 13:30/14:00 UK kick-off, if the table moves early.
+    # 15:23 UTC = 15:23 GMT / 16:23 BST.
+    - cron: "23 15 * * 6"
     # Midweek evenings (rearranged / cup games): hourly 18:00-23:00 UTC.
     - cron: "5 18-23 * * 1-5"
     # Youth football is mostly Saturday and Sunday mornings: every 30 minutes 09:00-11:30 UTC Sat,
@@ -40,32 +55,38 @@ jobs:
         env:
           CHROME_PATH: google-chrome   # preinstalled on GitHub's ubuntu-latest runners
         run: python scripts/update_data.py
-        continue-on-error: true   # never let one source stop the others; scripts keep the last good data
 
       - name: Fetch latest youth data (CLYFA + Scottish Youth FA)
         env:
           CHROME_PATH: google-chrome
         run: python scripts/update_youth.py
-        continue-on-error: true
+        continue-on-error: true   # a youth-site failure must not throw away a good first-team table
 
-      - name: Commit if anything changed
+      - name: Commit if the data changed
         run: |
           git config user.name  "eddlewood-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          python - << 'PY'
+          import json, sys
+          d = json.load(open("data/live.json"))
+          rows = (d.get("table") or {}).get("rows") or []
+          if not rows:
+              sys.exit("league table is empty")
+          us = next((r for r in rows if r.get("team") == "Eddlewood"), None)
+          if not us:
+              sys.exit("Eddlewood is missing from the league table")
+          print(
+              f"table ok: Eddlewood P{us['p']} W{us['w']} D{us['d']} L{us['l']} "
+              f"F{us['f']} A{us['a']} GD{us['gd']} Pts{us['pts']}"
+          )
+          PY
           stamp() { python -c "import sys,json;print(json.load(sys.stdin).get('updated_at',''))" 2>/dev/null || true; }
           OLD="$(git show HEAD:data/live.json 2>/dev/null | stamp) $(git show HEAD:data/teams.json 2>/dev/null | stamp)"
           NEW="$(stamp < data/live.json) $(stamp < data/teams.json)"
-          LAST=$(git log -1 --format=%ct)
-          AGE_DAYS=$(( ( $(date +%s) - LAST ) / 86400 ))
           if [ "$OLD" != "$NEW" ]; then
             git add data/live.json data/teams.json
             git commit -m "Data update $(date -u +'%Y-%m-%d %H:%M') UTC"
-          elif [ "$AGE_DAYS" -ge 25 ]; then
-            # Keep-alive: GitHub pauses scheduled workflows after 60 days with no repo activity.
-            git add data/live.json data/teams.json
-            git commit -m "Keep-alive data check $(date -u +'%Y-%m-%d')"
+            git push
           else
             echo "No data change - nothing to commit."
-            exit 0
           fi
-          git push
