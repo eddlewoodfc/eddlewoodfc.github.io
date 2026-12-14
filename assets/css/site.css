@@ -206,6 +206,7 @@ table.lt{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
 .shop-photo.shop-swatch img{width:46%;height:auto;max-height:62%;object-fit:contain}
 .shop-swatch.home .shop-ribbon{box-shadow:0 0 0 2px #fff}
 .shop-photo-wide{aspect-ratio:983/414}
+.shop-photo-square{aspect-ratio:1/1}
 a.shop-photo{text-decoration:none;color:inherit;cursor:zoom-in}
 a.shop-photo:focus-visible{outline:3px solid var(--red);outline-offset:-3px}
 .shop-available{display:grid}
@@ -332,7 +333,7 @@ footer a{text-decoration:none}footer a:hover{color:#fff}
 /* ---------- desktop ---------- */
 @media (min-width:640px){
   .shop-grid{grid-template-columns:repeat(3,1fr)}
-  .shop-available.shop-hat{grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr)}
+  .shop-available.shop-hat,.shop-available.shop-mug{grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr)}
   .shop-delivery{grid-template-columns:repeat(2,1fr)}
   .shop-available{grid-template-columns:1.35fr .9fr;align-items:center}
   .shop-available h3{padding-top:0}
