@@ -298,10 +298,10 @@
    "home": "Eddlewood",
    "away": "Annbank United",
    "competition": "Fourth Division",
-   "venue": "Eddlewood Park",
+   "venue": "K Park",
    "url": "https://www.wosfl.co.uk/match/44266020.html",
-   "venue_address": "Eddlewood Park, Queens Drive, Hamilton, ML3 7ST",
-   "map": "https://www.google.com/maps/search/?api=1&query=Eddlewood+Park%2C+Queens+Drive%2C+Hamilton%2C+ML3+7ST"
+   "venue_address": null,
+   "map": "https://www.google.com/maps/search/?api=1&query=K+Park%2C+Eddlewood+FC"
   },
   {
    "date": "2027-02-13",
@@ -554,7 +554,7 @@
   "name": "West of Scotland Football League",
   "url": "https://www.wosfl.co.uk/team/236635540/56981581.html"
  },
- "checked_at": "2026-12-12T22:12:56+00:00",
- "updated_at": "2026-12-12T22:12:56+00:00",
+ "checked_at": "2026-12-15T12:02:19+00:00",
+ "updated_at": "2026-12-15T12:02:19+00:00",
  "warnings": []
 }
