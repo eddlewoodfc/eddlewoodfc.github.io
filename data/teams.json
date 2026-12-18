@@ -617,6 +617,15 @@
      },
      {
       "pos": 3,
+      "team": "Scotland Boys Club (2013 Black)",
+      "p": 8,
+      "w": 4,
+      "d": 1,
+      "l": 3,
+      "pts": 13
+     },
+     {
+      "pos": 4,
       "team": "Hamilton YFC 2013 Navy",
       "p": 6,
       "w": 3,
@@ -625,17 +634,8 @@
       "pts": 11
      },
      {
-      "pos": 4,
-      "team": "Burnbank FC (2013)",
-      "p": 7,
-      "w": 3,
-      "d": 1,
-      "l": 3,
-      "pts": 10
-     },
-     {
       "pos": 5,
-      "team": "Scotland Boys Club (2013 Black)",
+      "team": "Burnbank FC (2013)",
       "p": 7,
       "w": 3,
       "d": 1,
@@ -690,10 +690,10 @@
      {
       "pos": 11,
       "team": "Clyde FC Community (Cambuslang) (2013s) White",
-      "p": 6,
+      "p": 7,
       "w": 0,
       "d": 2,
-      "l": 4,
+      "l": 5,
       "pts": 2
      }
     ],
@@ -768,8 +768,8 @@
    "scores_published": false
   }
  },
- "checked_at": "2026-12-18T00:40:14+00:00",
- "updated_at": "2026-12-18T00:40:14+00:00",
+ "checked_at": "2026-12-18T21:45:45+00:00",
+ "updated_at": "2026-12-18T21:45:45+00:00",
  "warnings": [
   "2012: CLYFA table not updated, keeping last good copy: team not found in any CLYFA table"
  ]
