@@ -41,10 +41,10 @@
      {
       "pos": 3,
       "team": "Ekfc red 2010",
-      "p": 6,
+      "p": 7,
       "w": 3,
       "d": 0,
-      "l": 3,
+      "l": 4,
       "pts": 9
      },
      {
@@ -67,6 +67,15 @@
      },
      {
       "pos": 6,
+      "team": "Cambuslang Rangers (2010)",
+      "p": 7,
+      "w": 2,
+      "d": 0,
+      "l": 5,
+      "pts": 6
+     },
+     {
+      "pos": 7,
       "team": "Royal Albert FC (2010)",
       "p": 5,
       "w": 2,
@@ -75,22 +84,13 @@
       "pts": 6
      },
      {
-      "pos": 7,
+      "pos": 8,
       "team": "Moorlands F C (2010)",
       "p": 7,
       "w": 2,
       "d": 0,
       "l": 5,
       "pts": 6
-     },
-     {
-      "pos": 8,
-      "team": "Cambuslang Rangers (2010)",
-      "p": 6,
-      "w": 1,
-      "d": 0,
-      "l": 5,
-      "pts": 3
      }
     ],
     "url": "https://www.clyfa.teamexpert.co.uk/leaguetablefeed/1189",
@@ -768,8 +768,8 @@
    "scores_published": false
   }
  },
- "checked_at": "2026-12-18T21:45:45+00:00",
- "updated_at": "2026-12-18T21:45:45+00:00",
+ "checked_at": "2026-12-19T01:05:56+00:00",
+ "updated_at": "2026-12-19T01:05:56+00:00",
  "warnings": [
   "2012: CLYFA table not updated, keeping last good copy: team not found in any CLYFA table"
  ]
