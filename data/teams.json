@@ -455,10 +455,10 @@
      {
       "pos": 4,
       "team": "Bellshill Athletic FC Blacks (2013)",
-      "p": 9,
+      "p": 10,
       "w": 4,
       "d": 2,
-      "l": 3,
+      "l": 4,
       "pts": 14
      },
      {
@@ -490,6 +490,15 @@
      },
      {
       "pos": 8,
+      "team": "Moorlands F C (2013)",
+      "p": 10,
+      "w": 2,
+      "d": 1,
+      "l": 7,
+      "pts": 7
+     },
+     {
+      "pos": 9,
       "team": "EKRR 2013",
       "p": 5,
       "w": 2,
@@ -498,22 +507,13 @@
       "pts": 6
      },
      {
-      "pos": 9,
+      "pos": 10,
       "team": "Motherwell Phoenix FC White (2013)",
       "p": 6,
       "w": 2,
       "d": 0,
       "l": 4,
       "pts": 6
-     },
-     {
-      "pos": 10,
-      "team": "Moorlands F C (2013)",
-      "p": 9,
-      "w": 1,
-      "d": 1,
-      "l": 7,
-      "pts": 4
      },
      {
       "pos": 11,
@@ -768,8 +768,8 @@
    "scores_published": false
   }
  },
- "checked_at": "2026-12-19T19:13:30+00:00",
- "updated_at": "2026-12-19T19:13:30+00:00",
+ "checked_at": "2026-12-19T21:25:22+00:00",
+ "updated_at": "2026-12-19T21:25:22+00:00",
  "warnings": [
   "2012: CLYFA table not updated, keeping last good copy: team not found in any CLYFA table"
  ]
