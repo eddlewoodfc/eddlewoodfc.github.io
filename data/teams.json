@@ -159,6 +159,24 @@
      {
       "pos": 1,
       "team": "EKRR 2011",
+      "p": 9,
+      "w": 6,
+      "d": 1,
+      "l": 2,
+      "pts": 19
+     },
+     {
+      "pos": 2,
+      "team": "Kirkfield United Red (2011)",
+      "p": 8,
+      "w": 5,
+      "d": 2,
+      "l": 1,
+      "pts": 17
+     },
+     {
+      "pos": 3,
+      "team": "Blantyre Soccer Academy 2011 Yellow",
       "p": 8,
       "w": 5,
       "d": 1,
@@ -166,7 +184,7 @@
       "pts": 16
      },
      {
-      "pos": 2,
+      "pos": 4,
       "team": "Albion Rovers Community Club Yellow (2011)",
       "p": 8,
       "w": 5,
@@ -175,16 +193,16 @@
       "pts": 15
      },
      {
-      "pos": 3,
+      "pos": 5,
       "team": "Motherwell Phoenix FC (2011)",
-      "p": 6,
+      "p": 7,
       "w": 5,
       "d": 0,
-      "l": 1,
+      "l": 2,
       "pts": 15
      },
      {
-      "pos": 4,
+      "pos": 6,
       "team": "Greengairs 2011 Phoenix",
       "p": 9,
       "w": 5,
@@ -193,48 +211,30 @@
       "pts": 15
      },
      {
-      "pos": 5,
-      "team": "Kirkfield United Red (2011)",
-      "p": 7,
-      "w": 4,
-      "d": 2,
-      "l": 1,
-      "pts": 14
-     },
-     {
-      "pos": 6,
-      "team": "Blantyre Soccer Academy 2011 Yellow",
-      "p": 7,
-      "w": 4,
-      "d": 1,
-      "l": 2,
-      "pts": 13
-     },
-     {
       "pos": 7,
-      "team": "Eddlewood FC 2011",
-      "p": 8,
+      "team": "Symington Tinto (2011)",
+      "p": 7,
       "w": 3,
       "d": 0,
-      "l": 5,
+      "l": 4,
       "pts": 9
      },
      {
       "pos": 8,
-      "team": "Royal Albert FC (2011)",
-      "p": 6,
-      "w": 2,
+      "team": "Eddlewood FC 2011",
+      "p": 9,
+      "w": 3,
       "d": 0,
-      "l": 4,
-      "pts": 6
+      "l": 6,
+      "pts": 9
      },
      {
       "pos": 9,
-      "team": "Symington Tinto (2011)",
-      "p": 6,
+      "team": "Royal Albert FC (2011)",
+      "p": 7,
       "w": 2,
       "d": 0,
-      "l": 4,
+      "l": 5,
       "pts": 6
      },
      {
@@ -249,10 +249,10 @@
      {
       "pos": 11,
       "team": "Blantyre Celtic CFC Yellows",
-      "p": 6,
+      "p": 7,
       "w": 1,
       "d": 0,
-      "l": 5,
+      "l": 6,
       "pts": 3
      }
     ],
@@ -428,20 +428,20 @@
      {
       "pos": 1,
       "team": "Wishaw Wycombe Wanderers (2013)",
-      "p": 8,
+      "p": 9,
       "w": 6,
-      "d": 1,
+      "d": 2,
       "l": 1,
-      "pts": 19
+      "pts": 20
      },
      {
       "pos": 2,
       "team": "Larkhall Thistle Community FC (2013)",
-      "p": 7,
+      "p": 8,
       "w": 6,
-      "d": 1,
+      "d": 2,
       "l": 0,
-      "pts": 19
+      "pts": 20
      },
      {
       "pos": 3,
@@ -464,20 +464,20 @@
      {
       "pos": 5,
       "team": "Gairdoch United Football Club (2013)",
-      "p": 6,
+      "p": 7,
       "w": 3,
-      "d": 0,
+      "d": 1,
       "l": 3,
-      "pts": 9
+      "pts": 10
      },
      {
       "pos": 6,
       "team": "Claremont AFC 2013 Blue",
-      "p": 6,
+      "p": 7,
       "w": 2,
-      "d": 2,
+      "d": 3,
       "l": 2,
-      "pts": 8
+      "pts": 9
      },
      {
       "pos": 7,
@@ -617,6 +617,15 @@
      },
      {
       "pos": 3,
+      "team": "Hamilton YFC 2013 Navy",
+      "p": 7,
+      "w": 4,
+      "d": 2,
+      "l": 1,
+      "pts": 14
+     },
+     {
+      "pos": 4,
       "team": "Scotland Boys Club (2013 Black)",
       "p": 8,
       "w": 4,
@@ -625,22 +634,13 @@
       "pts": 13
      },
      {
-      "pos": 4,
+      "pos": 5,
       "team": "Eddlewood FC reds (2013)",
       "p": 8,
       "w": 4,
       "d": 0,
       "l": 4,
       "pts": 12
-     },
-     {
-      "pos": 5,
-      "team": "Hamilton YFC 2013 Navy",
-      "p": 6,
-      "w": 3,
-      "d": 2,
-      "l": 1,
-      "pts": 11
      },
      {
       "pos": 6,
@@ -663,10 +663,10 @@
      {
       "pos": 8,
       "team": "Upper Annandale FC 2013s",
-      "p": 6,
+      "p": 7,
       "w": 1,
       "d": 4,
-      "l": 1,
+      "l": 2,
       "pts": 7
      },
      {
@@ -768,8 +768,8 @@
    "scores_published": false
   }
  },
- "checked_at": "2026-12-19T12:18:32+00:00",
- "updated_at": "2026-12-19T12:18:32+00:00",
+ "checked_at": "2026-12-19T14:55:13+00:00",
+ "updated_at": "2026-12-19T14:55:13+00:00",
  "warnings": [
   "2012: CLYFA table not updated, keeping last good copy: team not found in any CLYFA table"
  ]
