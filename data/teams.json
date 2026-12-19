@@ -626,6 +626,15 @@
      },
      {
       "pos": 4,
+      "team": "Eddlewood FC reds (2013)",
+      "p": 8,
+      "w": 4,
+      "d": 0,
+      "l": 4,
+      "pts": 12
+     },
+     {
+      "pos": 5,
       "team": "Hamilton YFC 2013 Navy",
       "p": 6,
       "w": 3,
@@ -634,22 +643,13 @@
       "pts": 11
      },
      {
-      "pos": 5,
+      "pos": 6,
       "team": "Burnbank FC (2013)",
       "p": 7,
       "w": 3,
       "d": 1,
       "l": 3,
       "pts": 10
-     },
-     {
-      "pos": 6,
-      "team": "Eddlewood FC reds (2013)",
-      "p": 7,
-      "w": 3,
-      "d": 0,
-      "l": 4,
-      "pts": 9
      },
      {
       "pos": 7,
@@ -681,10 +681,10 @@
      {
       "pos": 10,
       "team": "Royal Albert FC (2013)",
-      "p": 7,
+      "p": 8,
       "w": 0,
       "d": 3,
-      "l": 4,
+      "l": 5,
       "pts": 3
      },
      {
@@ -768,8 +768,8 @@
    "scores_published": false
   }
  },
- "checked_at": "2026-12-19T01:05:56+00:00",
- "updated_at": "2026-12-19T01:05:56+00:00",
+ "checked_at": "2026-12-19T12:18:32+00:00",
+ "updated_at": "2026-12-19T12:18:32+00:00",
  "warnings": [
   "2012: CLYFA table not updated, keeping last good copy: team not found in any CLYFA table"
  ]
