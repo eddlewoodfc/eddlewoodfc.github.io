@@ -240,9 +240,7 @@
    "url": "https://www.wosfl.co.uk/match/44265941.html",
    "home_score": 7,
    "away_score": 1
-  }
- ],
- "fixtures": [
+  },
   {
    "date": "2026-12-19",
    "time": "13:30",
@@ -252,9 +250,13 @@
    "competition": "Fourth Division",
    "venue": "K-Park",
    "url": "https://www.wosfl.co.uk/match/44265957.html",
+   "home_score": 4,
+   "away_score": 0,
    "venue_address": "K-Park Training Academy, Calderglen Country Park, East Kilbride, G75 0QZ",
    "map": "https://www.google.com/maps/search/?api=1&query=K-Park+Training+Academy%2C+Calderglen+Country+Park%2C+East+Kilbride%2C+G75+0QZ"
-  },
+  }
+ ],
+ "fixtures": [
   {
    "date": "2027-01-09",
    "time": "13:30",
@@ -442,14 +444,14 @@
    {
     "pos": 1,
     "team": "Eddlewood",
-    "p": 12,
-    "w": 9,
+    "p": 13,
+    "w": 10,
     "d": 0,
     "l": 3,
-    "f": 52,
+    "f": 56,
     "a": 14,
-    "gd": 38,
-    "pts": 27
+    "gd": 42,
+    "pts": 30
    },
    {
     "pos": 2,
@@ -466,25 +468,25 @@
    {
     "pos": 3,
     "team": "Castlemilk",
-    "p": 11,
-    "w": 6,
+    "p": 12,
+    "w": 7,
     "d": 4,
     "l": 1,
-    "f": 36,
+    "f": 41,
     "a": 16,
-    "gd": 20,
-    "pts": 22
+    "gd": 25,
+    "pts": 25
    },
    {
     "pos": 4,
     "team": "St. Patrick's FP",
-    "p": 11,
+    "p": 12,
     "w": 6,
     "d": 1,
-    "l": 4,
+    "l": 5,
     "f": 21,
-    "a": 20,
-    "gd": 1,
+    "a": 24,
+    "gd": -3,
     "pts": 19
    },
    {
@@ -526,13 +528,13 @@
    {
     "pos": 8,
     "team": "Campbeltown Pupils",
-    "p": 13,
+    "p": 14,
     "w": 1,
     "d": 0,
-    "l": 12,
+    "l": 13,
     "f": 12,
-    "a": 51,
-    "gd": -39,
+    "a": 56,
+    "gd": -44,
     "pts": 3
    }
   ],
@@ -554,7 +556,7 @@
   "name": "West of Scotland Football League",
   "url": "https://www.wosfl.co.uk/team/236635540/56981581.html"
  },
- "checked_at": "2026-12-19T14:52:14+00:00",
- "updated_at": "2026-12-15T12:02:19+00:00",
+ "checked_at": "2026-12-19T17:11:19+00:00",
+ "updated_at": "2026-12-19T17:11:19+00:00",
  "warnings": []
 }
