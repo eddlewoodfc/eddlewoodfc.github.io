@@ -599,20 +599,20 @@
     "rows": [
      {
       "pos": 1,
+      "team": "East Kilbride FC (2013)",
+      "p": 6,
+      "w": 6,
+      "d": 0,
+      "l": 0,
+      "pts": 18
+     },
+     {
+      "pos": 2,
       "team": "Lochar Thistle 2013",
       "p": 6,
       "w": 5,
       "d": 0,
       "l": 1,
-      "pts": 15
-     },
-     {
-      "pos": 2,
-      "team": "East Kilbride FC (2013)",
-      "p": 5,
-      "w": 5,
-      "d": 0,
-      "l": 0,
       "pts": 15
      },
      {
@@ -672,10 +672,10 @@
      {
       "pos": 9,
       "team": "Blantyre Victoria Y F C Black 2013",
-      "p": 6,
+      "p": 7,
       "w": 2,
       "d": 1,
-      "l": 3,
+      "l": 4,
       "pts": 7
      },
      {
@@ -768,8 +768,8 @@
    "scores_published": false
   }
  },
- "checked_at": "2026-12-20T05:08:50+00:00",
- "updated_at": "2026-12-20T05:08:50+00:00",
+ "checked_at": "2026-12-20T12:25:21+00:00",
+ "updated_at": "2026-12-20T12:25:21+00:00",
  "warnings": [
   "2012: CLYFA table not updated, keeping last good copy: team not found in any CLYFA table"
  ]
