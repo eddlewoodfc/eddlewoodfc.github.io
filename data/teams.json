@@ -32,11 +32,11 @@
      {
       "pos": 2,
       "team": "East Kilbride Y C (2010)",
-      "p": 5,
-      "w": 3,
+      "p": 6,
+      "w": 4,
       "d": 1,
       "l": 1,
-      "pts": 10
+      "pts": 13
      },
      {
       "pos": 3,
@@ -86,10 +86,10 @@
      {
       "pos": 8,
       "team": "Royal Albert FC (2010)",
-      "p": 5,
+      "p": 6,
       "w": 2,
       "d": 0,
-      "l": 3,
+      "l": 4,
       "pts": 6
      }
     ],
@@ -768,8 +768,8 @@
    "scores_published": false
   }
  },
- "checked_at": "2026-12-19T21:25:22+00:00",
- "updated_at": "2026-12-19T21:25:22+00:00",
+ "checked_at": "2026-12-20T05:08:50+00:00",
+ "updated_at": "2026-12-20T05:08:50+00:00",
  "warnings": [
   "2012: CLYFA table not updated, keeping last good copy: team not found in any CLYFA table"
  ]
